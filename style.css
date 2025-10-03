@@ -1,0 +1,434 @@
+/* ===== Reset & Base ===== */
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+body {
+  font-family: "Roboto", sans-serif;
+  background: #0e0e0e;
+  color: #eee;
+  line-height: 1.5;
+  min-height: 100vh;
+}
+
+/* ===== Navbar ===== */
+.navbar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  background: #141414;
+  padding: 14px 30px;
+  position: sticky;
+  top: 0;
+  z-index: 1000;
+}
+.logo {
+  font-size: 28px;
+  font-weight: 700;
+  color: #e50914;
+  user-select: none;
+}
+#searchInput {
+  flex: 1;
+  max-width: 400px;
+  margin: 0 20px;
+  padding: 10px 14px;
+  border-radius: 8px;
+  border: none;
+  background: #222;
+  color: #eee;
+}
+#watchlistBtn {
+  background: #e50914;
+  border: none;
+  padding: 10px 16px;
+  border-radius: 20px;
+  color: #fff;
+  font-weight: bold;
+  cursor: pointer;
+  transition: background 0.3s;
+}
+#watchlistBtn:hover {
+  background: #f40612;
+}
+.menu {
+  display: flex;
+  gap: 20px;
+}
+.menu a {
+  color: #ccc;
+  text-decoration: none;
+  font-weight: 600;
+  transition: 0.3s;
+}
+.menu a:hover {
+  color: #fff;
+  background: #e50914;
+  padding: 6px 10px;
+  border-radius: 6px;
+}
+
+/* ===== Filters ===== */
+.filters {
+  background: #1c1c1c;
+  padding: 20px;
+  border-radius: 10px;
+  margin: 20px;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 15px;
+}
+.filters h2 {
+  flex-basis: 100%;
+  margin-bottom: 10px;
+}
+.filters label {
+  display: flex;
+  flex-direction: column;
+  font-size: 14px;
+  color: #ddd;
+}
+.filters select {
+  background: #222;
+  color: #fff;
+  padding: 6px;
+  border-radius: 6px;
+  border: 1px solid #444;
+}
+
+/* Platforms */
+.platforms {
+  display: flex;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+.platform {
+  background: #333;
+  color: #fff;
+  border: none;
+  padding: 8px 14px;
+  border-radius: 20px;
+  cursor: pointer;
+  font-weight: bold;
+  transition: 0.3s;
+}
+.platform:hover,
+.platform.active {
+  background: #e50914;
+}
+.platform.reset {
+  background: #555;
+}
+.platform.reset:hover {
+  background: #777;
+}
+
+/* ===== Cards Grid ===== */
+.content {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+  gap: 20px;
+  margin: 20px;
+}
+.card {
+  background: #1c1c1c;
+  border-radius: 12px;
+  overflow: hidden;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.6);
+  transition: transform 0.25s;
+}
+.card:hover {
+  transform: translateY(-6px);
+}
+.card img {
+  width: 100%;
+  height: 300px;
+  object-fit: cover;
+  background: #222;
+}
+.card-body {
+  padding: 12px 14px;
+}
+.card-title {
+  font-size: 16px;
+  font-weight: bold;
+  color: #fff;
+  margin-bottom: 4px;
+  text-decoration: none;
+  display: block;
+}
+.card-title:hover {
+  color: #e50914;
+}
+.card-episode {
+  font-size: 13px;
+  color: #aaa;
+  margin-bottom: 8px;
+}
+.scores {
+  font-size: 14px;
+  color: #f0ad4e;
+  margin-bottom: 10px;
+}
+.watchlist-btn {
+  background: #e50914;
+  color: #fff;
+  border: none;
+  padding: 8px 12px;
+  border-radius: 6px;
+  font-size: 14px;
+  font-weight: bold;
+  cursor: pointer;
+  transition: background 0.3s;
+}
+.watchlist-btn:hover {
+  background: #f40612;
+}
+
+/* ===== Login Modal ===== */
+.modal {
+  display: none;
+  position: fixed;
+  z-index: 2000;
+  left: 0;
+  top: 0;
+  width: 100%;
+  height: 100%;
+  background: rgba(0,0,0,0.8);
+  justify-content: center;
+  align-items: center;
+}
+.modal-content {
+  background: #1e1e1e;
+  color: #fff;
+  display: flex;
+  gap: 2rem;
+  padding: 2rem;
+  border-radius: 12px;
+  width: 700px;
+  max-width: 90%;
+  position: relative;
+  animation: fadeIn 0.3s ease;
+}
+.modal-left {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+}
+.modal-left input {
+  padding: 10px;
+  border-radius: 8px;
+  border: none;
+  background: #222;
+  color: #fff;
+}
+.modal-left button.continue {
+  background: #e50914;
+  border: none;
+  color: #fff;
+  padding: 10px;
+  border-radius: 8px;
+  cursor: pointer;
+  font-weight: bold;
+  transition: background 0.3s;
+}
+.modal-left button.continue:hover {
+  background: #f40612;
+}
+.oauth-btn {
+  background: #333;
+  border: none;
+  color: #fff;
+  padding: 8px;
+  border-radius: 8px;
+  cursor: pointer;
+  transition: background 0.3s;
+}
+.oauth-btn:hover {
+  background: #444;
+}
+.modal-right {
+  flex: 1;
+  text-align: center;
+}
+.modal-right img {
+  width: 120px;
+  margin-bottom: 10px;
+}
+.close {
+  position: absolute;
+  top: 12px;
+  right: 18px;
+  font-size: 1.8rem;
+  cursor: pointer;
+  color: #fff;
+}
+@keyframes fadeIn {
+  from { opacity: 0; transform: scale(0.9); }
+  to { opacity: 1; transform: scale(1); }
+}
+
+/* ===== Footer ===== */
+footer {
+  background: #141414;
+  padding: 15px;
+  text-align: center;
+  color: #888;
+  font-size: 14px;
+}
+/* ===== Modal Overlay ===== */
+.modal {
+  display: none;
+  position: fixed;
+  z-index: 2000;
+  left: 0;
+  top: 0;
+  width: 100%;
+  height: 100%;
+  background: rgba(0, 0, 0, 0.85);
+  justify-content: center;
+  align-items: center;
+  padding: 20px;
+}
+
+/* ===== Modal Content ===== */
+.modal-content {
+  background: #181818;
+  color: #fff;
+  border-radius: 12px;
+  width: 800px;
+  max-width: 95%;
+  display: flex;
+  padding: 30px;
+  position: relative;
+  gap: 30px;
+}
+
+/* ===== Left Side ===== */
+.modal-left {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+}
+
+.modal-left h2 {
+  font-size: 26px;
+  margin-bottom: 10px;
+}
+
+.modal-left p {
+  margin-bottom: 20px;
+  font-size: 14px;
+  color: #bbb;
+}
+
+/* Form styles */
+#signupForm {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+#signupForm label {
+  font-size: 13px;
+  color: #ddd;
+}
+
+#signupForm input {
+  padding: 10px;
+  border-radius: 6px;
+  border: none;
+  background: #2b2b2b;
+  color: #fff;
+  font-size: 14px;
+}
+
+#signupForm input:focus {
+  outline: 2px solid #ff4747;
+}
+
+button.continue {
+  margin-top: 10px;
+  background: #ff2020;
+  color: white;
+  border: none;
+  border-radius: 6px;
+  padding: 12px;
+  font-size: 15px;
+  cursor: pointer;
+  transition: background 0.2s ease;
+}
+
+button.continue:hover {
+  background: #ff4747;
+}
+
+/* OAuth Buttons */
+.oauth-btn {
+  margin-top: 10px;
+  background: #333;
+  border: none;
+  border-radius: 6px;
+  padding: 12px;
+  color: #fff;
+  cursor: pointer;
+  font-size: 14px;
+}
+
+.oauth-btn:hover {
+  background: #444;
+}
+
+.or {
+  text-align: center;
+  margin: 15px 0;
+  color: #aaa;
+  font-size: 12px;
+}
+
+/* ===== Right Side ===== */
+.modal-right {
+  flex: 0.8;
+  text-align: center;
+}
+
+.modal-right img {
+  width: 80px;
+  margin-bottom: 10px;
+}
+
+.modal-right p {
+  font-size: 14px;
+  color: #ccc;
+}
+
+/* ===== Close Button ===== */
+.close {
+  position: absolute;
+  top: 12px;
+  right: 16px;
+  font-size: 26px;
+  font-weight: bold;
+  cursor: pointer;
+  color: #fff;
+}
+.movie-card a {
+  color: #fff;              
+  text-decoration: none;    
+  font-weight: bold;        
+  font-size: 1rem;          
+  display: inline-block;   
+  margin-top: 6px;          
+  transition: color 0.2s;
+}
+
+.movie-card a:hover {
+  color: #ff5757;           
+}
+.movie-card a, 
+.movie-card a:visited {
+  color: #fff !important;
+  text-decoration: none !important;
+}

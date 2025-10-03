@@ -1,0 +1,190 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Movie Hive – Best TV Shows & Movies</title>
+  <link href="https://fonts.googleapis.com/css2?family=Roboto&display=swap" rel="stylesheet"/>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <!-- ===== Header ===== -->
+  <header class="navbar">
+    <div class="logo">🎥 Movie Hive</div>
+    <input type="search" id="searchInput" placeholder="Search movies..." autocomplete="off" />
+    <button id="watchlistBtn">Watchlist (<span id="watchlistCount">0</span>)</button>
+    <nav class="menu">
+      <a href="#">Movies</a>
+      <a href="#">TV Shows</a>
+      <a href="#">News</a>
+      <a href="#" id="loginBtn">Login/Signup</a>
+    </nav>
+  </header>
+
+  <!-- ===== Filters ===== -->
+  <section class="filters" aria-label="Filters for movies and TV shows">
+    <h2>Discover, Rate & Review Movies, Anime & Series</h2>
+    
+    <label>
+      Sort By:
+      <select id="sortSelect">
+        <option value="popular">Most Popular</option>
+        <option value="ratingHighLow">Rating: High → Low</option>
+        <option value="ratingLowHigh">Rating: Low → High</option>
+      </select>
+    </label>
+
+    <label>
+      Genre:
+      <select id="genreSelect">
+        <option value="All">All</option>
+        <option value="Action">Action</option>
+        <option value="Thriller">Thriller</option>
+        <option value="Drama">Drama</option>
+        <option value="Romance">Romance</option>
+        <option value="Comedy">Comedy</option>
+        <option value="Mystery">Mystery</option>
+      </select>
+    </label>
+
+    <label>
+      Minimum Rating:
+      <select id="ratingSelect">
+        <option value="">All</option>
+        <option value="9">9+</option>
+        <option value="8">8+</option>
+        <option value="7">7+</option>
+        <option value="6">6+</option>
+      </select>
+    </label>
+
+    <label>
+      Type:
+      <select id="typeSelect">
+        <option value="All">All</option>
+        <option value="Movie">Movie</option>
+        <option value="Web Series">Web Series</option>
+        <option value="Anime">Anime</option>
+      </select>
+    </label>
+
+    <label>
+      Language:
+      <select id="languageSelect">
+        <option value="All">All</option>
+        <option value="Telugu">Telugu</option>
+        <option value="Hindi">Hindi</option>
+        <option value="English">English</option>
+        <option value="Japanese">Japanese</option>
+        <option value="Tamil">Tamil</option>
+        <option value="German">German</option>
+        <option value="Other">Other</option>
+      </select>
+    </label>
+
+    <div class="platforms">
+      <button class="platform" data-platform="Netflix">Netflix</button>
+      <button class="platform" data-platform="Prime Video">Prime Video</button>
+      <button class="platform" data-platform="Crunchyroll">Crunchyroll</button>
+      <button class="platform" data-platform="Disney+">Disney+</button>
+      <button class="platform" data-platform="Voot">Voot</button>
+      <button class="platform" data-platform="Theater">Theater</button>
+      <button class="platform reset">Reset</button>
+    </div>
+  </section>
+
+  <!-- ===== Cards Container ===== -->
+  <main id="cardContainer" class="content"></main>
+
+  <!-- ===== Login Modal ===== -->
+  <div id="loginModal" class="modal">
+    <div class="modal-content">
+      <span class="close" id="closeModal">&times;</span>
+      <div class="modal-left">
+        <h2>MovieHive</h2>
+        <p>Discover something fresh</p>
+
+        <!-- Signup/Login Form -->
+        <form id="signupForm">
+          <label for="username">Username</label>
+          <input type="text" id="username" name="username" required />
+
+          <label for="email">Email address</label>
+          <input type="email" id="email" name="email" required />
+
+          <label for="password">Password</label>
+          <input type="password" id="password" name="password" required />
+
+          <button type="submit" class="continue">CONTINUE</button>
+        </form>
+
+        <div class="or">OR</div>
+        <button class="oauth-btn">CONTINUE WITH GOOGLE</button>
+        <button class="oauth-btn">CONTINUE WITH APPLE</button>
+        <small>
+          By continuing, you agree to the Terms and Policies and the Privacy Policy.
+        </small>
+      </div>
+      <div class="modal-right">
+        <img src="https://cdn-icons-png.flaticon.com/512/831/831276.png" alt="Popcorn" />
+        <p>Write reviews, add titles to your watchlist, and more!</p>
+      </div>
+    </div>
+  </div>
+
+  <!-- ===== Footer Section ===== -->
+  <footer>
+    <p>&copy; 2025 Movie Hive. All rights reserved.</p>
+  </footer>
+
+  <!-- ===== Scripts ===== -->
+  <script src="script.js"></script>
+  <script>
+    // Handle signup/login
+    const signupForm = document.getElementById("signupForm");
+    const loginBtn = document.getElementById("loginBtn");
+    const loginModal = document.getElementById("loginModal");
+    const closeModal = document.getElementById("closeModal");
+
+    // Open modal
+    if (loginBtn) {
+      loginBtn.addEventListener("click", (e) => {
+        e.preventDefault();
+        loginModal.style.display = "block";
+      });
+    }
+
+    // Close modal
+    if (closeModal) {
+      closeModal.addEventListener("click", () => {
+        loginModal.style.display = "none";
+      });
+    }
+
+    // Handle form submit
+    signupForm.addEventListener("submit", function (e) {
+      e.preventDefault();
+
+      const username = document.getElementById("username").value;
+      const email = document.getElementById("email").value;
+
+      // ✅ Save to localStorage
+      localStorage.setItem("username", username || email);
+
+      // ✅ Replace login button with username
+      document.getElementById("loginBtn").outerHTML = `<span>👤 ${username || email}</span>`;
+
+      // Close modal
+      loginModal.style.display = "none";
+    });
+
+    // ✅ On page load, check if already logged in
+    window.addEventListener("DOMContentLoaded", () => {
+      const savedUser = localStorage.getItem("username");
+      if (savedUser) {
+        document.getElementById("loginBtn").outerHTML = `<span>👤 ${savedUser}</span>`;
+      }
+    });
+  </script>
+</body>
+</html>

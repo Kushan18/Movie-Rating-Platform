@@ -1,0 +1,837 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Movie Details | Movie Hive</title>
+  <link rel="stylesheet" href="style.css" />
+  <link href="https://fonts.googleapis.com/css2?family=Roboto&display=swap" rel="stylesheet" />
+  <style>
+    /* ===== RESET ===== */
+/* ===== RESET ===== */
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+  font-style: none;
+}
+body {
+  font-family: "Roboto", sans-serif;
+  background-color: #0e0e0e;
+  color: #e0e0e0;
+  line-height: 1.5;
+  min-height: 100vh;
+}
+
+/* ===== NAVBAR ===== */
+.navbar {
+  background: #1c1c1c;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 12px 24px;
+  position: sticky;
+  top: 0;
+  z-index: 1000;
+}
+.logo {
+  font-size: 1.5rem;
+  font-weight: bold;
+}
+.navbar input[type="search"] {
+  padding: 6px 12px;
+  border-radius: 6px;
+  border: none;
+  outline: none;
+  width: 200px;
+}
+.menu a,
+#watchlistBtn {
+  margin-left: 16px;
+  text-decoration: none;
+  color: #e0e0e0;
+  transition: color 0.2s;
+}
+.menu a:hover,
+#watchlistBtn:hover {
+  color: #ff5757;
+}
+/* ===== FILTERS CONTAINER ===== */
+.filters {
+  background: #181818;
+  padding: 16px;
+  display: flex;
+  flex-direction: column;   /* ✅ stack vertically */
+  gap: 20px;
+  align-items: center;
+}
+
+/* Top filter dropdowns */
+.filter-options {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 20px;
+  justify-content: center;
+}
+
+.filter-options label {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  font-size: 0.9rem;
+  color: #cfcfcf;
+  gap: 6px;
+  min-width: 120px;
+}
+
+.filter-options select {
+  padding: 6px 10px;
+  border-radius: 6px;
+  border: none;
+  background: #2a2a2a;
+  color: #fff;
+  font-size: 0.9rem;
+  width: 100%;
+}
+
+/* OTT platform row */
+.platforms {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+  justify-content: center;
+}
+
+.platform {
+  padding: 8px 16px;
+  border-radius: 20px;
+  border: 1px solid #444;
+  background: #222;
+  cursor: pointer;
+  color: #fff;
+  font-weight: bold;
+  transition: background 0.2s, transform 0.2s;
+}
+
+.platform:hover {
+  background: #ff5757;
+  border-color: #ff5757;
+  transform: translateY(-2px);
+}
+
+
+/* ===== CARD CONTAINER ===== */
+.content {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+  gap: 16px;
+  padding: 20px;
+}
+.card {
+  background: #1c1c1c;
+  border-radius: 12px;
+  overflow: hidden;
+  box-shadow: 0 4px 10px rgba(0,0,0,0.3);
+  transition: transform 0.2s;
+  cursor: pointer;
+}
+.card:hover {
+  transform: translateY(-6px);
+}
+.card img {
+  width: 100%;
+  height: 300px;
+  object-fit: cover;
+}
+.card .info {
+  padding: 10px;
+}
+.card h3 {
+  font-size: 1rem;
+  margin-bottom: 4px;
+}
+.card p {
+  font-size: 0.9rem;
+  color: #aaa;
+}
+
+/* ===== MODAL (Login) ===== */
+.modal {
+  display: none;
+  position: fixed;
+  z-index: 2000;
+  left: 0;
+  top: 0;
+  width: 100%;
+  height: 100%;
+  background-color: rgba(0,0,0,0.6);
+}
+.modal-content {
+  background: #1f1f1f;
+  margin: 8% auto;
+  padding: 20px;
+  border-radius: 12px;
+  display: flex;
+  width: 600px;
+  max-width: 95%;
+  gap: 20px;
+  color: #e0e0e0;
+  position: relative;
+}
+.modal-left {
+  flex: 1;
+}
+.modal-right {
+  flex: 1;
+  text-align: center;
+}
+.modal-right img {
+  width: 120px;
+  margin-bottom: 12px;
+}
+.modal h2 {
+  margin-bottom: 10px;
+}
+.modal form {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+.modal input {
+  padding: 8px;
+  border-radius: 6px;
+  border: 1px solid #444;
+  background: #2a2a2a;
+  color: #fff;
+}
+button.continue {
+  background: #ff5757;
+  border: none;
+  padding: 10px;
+  border-radius: 6px;
+  color: white;
+  cursor: pointer;
+  font-weight: bold;
+}
+button.continue:hover {
+  background: #ff3030;
+}
+.oauth-btn {
+  background: #333;
+  border: none;
+  padding: 8px;
+  border-radius: 6px;
+  margin-top: 6px;
+  cursor: pointer;
+}
+.oauth-btn:hover {
+  background: #444;
+}
+.close {
+  font-size: 24px;
+  cursor: pointer;
+  position: absolute;
+  right: 20px;
+  top: 10px;
+}
+/* ===== MOVIE DETAILS PAGE ===== */
+.og-container {
+  padding: 20px;
+}
+
+.og-hero {
+  display: flex;
+  align-items: flex-start;
+  gap: 40px;
+  margin-top: 20px;
+}
+
+.og-poster {
+  flex-shrink: 0;
+  width: 380px;
+  border-radius: 14px;
+  box-shadow: 0 8px 24px rgba(0,0,0,0.6);
+}
+
+.og-info {
+  flex: 1;
+  color: #ddd;
+}
+
+.og-info h1 {
+  font-size: 2.4rem;
+  margin-bottom: 16px;
+  color: #fff;
+}
+
+.cast-section {
+  margin: 20px 0;
+}
+
+.cast-section h2 {
+  margin-bottom: 10px;
+  color: #fff;
+}
+
+.cast-section ul {
+  list-style: none;
+  padding: 0;
+}
+
+.cast-section li {
+  margin-bottom: 6px;
+  color: #bbb;
+}
+
+.review-write-section,
+.reviews-section {
+  margin: 20px 0;
+}
+
+#reviewForm textarea {
+  width: 100%;
+  min-height: 80px;
+  padding: 10px;
+  border-radius: 8px;
+  border: none;
+  margin-bottom: 10px;
+}
+
+#reviewForm button {
+  padding: 10px 20px;
+  border: none;
+  border-radius: 8px;
+  background: #e50914;
+  color: #fff;
+  cursor: pointer;
+}
+
+#reviewsList p {
+  background: #1e1e1e;
+  padding: 10px;
+  border-radius: 6px;
+  margin-bottom: 8px;
+}
+
+
+/* ===== REVIEW FORM ===== */
+.review-write-section {
+  background: #1c1c1c;
+  padding: 20px;
+  border-radius: 12px;
+  margin-bottom: 25px;
+  box-shadow: 0 4px 12px rgba(0,0,0,0.3);
+}
+.review-write-section h2 {
+  margin-bottom: 12px;
+  color: #fff;
+}
+.review-write-section textarea {
+  width: 100%;
+  height: 120px;
+  padding: 12px;
+  background: #2a2a2a;
+  border: 1px solid #444;
+  border-radius: 8px;
+  color: #fff;
+  font-size: 0.95rem;
+  resize: vertical;
+  margin-bottom: 12px;
+}
+.review-write-section select {
+  padding: 8px;
+  border-radius: 6px;
+  background: #2a2a2a;
+  border: 1px solid #444;
+  color: #fff;
+  margin-bottom: 12px;
+}
+#submitReview {
+  background: #ff5757;
+  border: none;
+  padding: 10px 18px;
+  border-radius: 8px;
+  cursor: pointer;
+  color: #fff;
+  font-weight: bold;
+  font-size: 0.95rem;
+  transition: background 0.2s ease;
+}
+#submitReview:hover {
+  background: #ff3030;
+}
+#submitReview:disabled {
+  background: #444;
+  cursor: not-allowed;
+}
+
+/* ===== REVIEWS SECTION ===== */
+.reviews-section {
+  background: #1c1c1c;
+  padding: 20px;
+  border-radius: 12px;
+  box-shadow: 0 4px 12px rgba(0,0,0,0.3);
+}
+.reviews-section h3 {
+  margin-bottom: 16px;
+  color: #fff;
+}
+.review-card {
+  background: #2a2a2a;
+  padding: 14px;
+  border-radius: 10px;
+  margin-bottom: 12px;
+  box-shadow: 0 3px 8px rgba(0,0,0,0.2);
+}
+.review-card p {
+  margin-bottom: 8px;
+  font-size: 0.95rem;
+  color: #ddd;
+}
+.review-card span {
+  font-size: 0.85rem;
+  color: #aaa;
+}
+.review-card strong {
+  color: #ff5757;
+}
+
+/* ===== FOOTER ===== */
+footer {
+  background: #1c1c1c;
+  text-align: center;
+  padding: 16px;
+  margin-top: 40px;
+  color: #aaa;
+}
+
+
+
+  </style>
+</head>
+<body>
+  <header class="navbar">
+  <div class="logo">🎥  Movie Hive</div>
+  <nav class="menu">
+    <a href="index.html">Home</a>
+    <a href="#">Watchlist</a>
+    <span id="userDisplay"></span>
+  </nav>
+</header>
+
+
+  <main id="mainContainer" class="og-container">
+    <!-- Movie details and reviews will be injected here -->
+  </main>
+
+  <footer>
+    <p>&copy; 2025 Movie Hive. All rights reserved.</p>
+  </footer>
+
+  <script>
+    // Your movies array (shortened for demo)
+   const movies = [
+  {
+    id: 1,
+    title: "OG",
+    genre: "Action",
+    platform: "Netflix",
+    rating: 8.1,
+    popularity: 100,
+    latestEpisode: "Movie",
+    image: "https://assets-in.bmscdn.com/iedb/movies/images/mobile/thumbnail/xlarge/they-call-him-og-et00456215-1758290829.jpg",
+    type: "Movie",
+    language: "Telugu",
+  },
+  {
+    id: 2,
+    title: "Pushpa: The Rise",
+    genre: "Action",
+    platform: "Netflix",
+    rating: 8.1,
+    popularity: 100,
+    latestEpisode: "Movie",
+    image: "https://tse1.mm.bing.net/th/id/OIP.hr7U4_nUTT0aa1ur75P64gHaLH?w=1200&h=1800&rs=1&pid=ImgDetMain&o=7&rm=3",
+    type: "Movie",
+    language: "Telugu",
+  },
+  {
+    id: 3,
+    title: "Baahubali: The Beginning",
+    genre: "Action",
+    platform: "Prime Video",
+    rating: 8.2,
+    popularity: 98,
+    latestEpisode: "Movie",
+    image: "https://m.media-amazon.com/images/M/MV5BZTQ3MjU2Y2UtZjI1My00NDc5LWE1OTgtYWZkMmMyMmUxNjkyXkEyXkFqcGdeQXVyODIwMDI1NjM@._V1_.jpg ",
+    type: "Movie",
+    language: "Telugu",
+  },
+  {
+    id: 4,
+    title: "Mirzapur",
+    genre: "Thriller",
+    platform: "Prime Video",
+    rating: 8.4,
+    popularity: 85,
+    latestEpisode: "Web Series",
+    image: "https://th.bing.com/th/id/OIP.TwHm93DY-FPMAp-KiKdQrAHaLH?w=137&h=187&c=7&r=0&o=5&dpr=1.3&pid=1.7",
+    type: "Web Series",
+    language: "Hindi",
+  },
+  {
+    id: 5,
+    title: "Money Heist",
+    genre: "Drama",
+    platform: "Netflix",
+    rating: 8.3,
+    popularity: 95,
+    latestEpisode: "Web Series",
+    image: "https://tse1.mm.bing.net/th/id/OIP.8kHVcYOHZ6I0yYnAOL6mnwHaK-?rs=1&pid=ImgDetMain&o=7&rm=3",
+    type: "Web Series",
+    language: "English",
+  },
+  {
+    id: 6,
+    title: "Cobra",
+    genre: "Action",
+    platform: "Prime Video",
+    rating: 6.3,
+    popularity: 40,
+    latestEpisode: "Movie",
+    image: "https://th.bing.com/th/id/OIP.ril2IyPLuOpYYhsBrtxbHgHaJ4?w=208&h=277&c=7&r=0&o=7&dpr=1.3&pid=1.7&rm=3",
+    type: "Movie",
+    language: "Hindi",
+  },
+  {
+    id: 7,
+    title: "The Family Man",
+    genre: "Thriller",
+    platform: "Prime Video",
+    rating: 8.6,
+    popularity: 75,
+    latestEpisode: "Web Series",
+    image: "https://i.zoomtventertainment.com/media/Photo_shared_by_Samantha_Akkineni_on_0.jpg",
+    type: "Web Series",
+    language: "Hindi",
+  },
+  {
+    id: 8,
+    title: "Fidaa",
+    genre: "Romance",
+    platform: "Netflix",
+    rating: 7.4,
+    popularity: 50,
+    latestEpisode: "Movie",
+    image: "https://m.media-amazon.com/images/S/pv-target-images/da2c8e10a113baf0aa1a13717894aa37a735e43c093930edb0a3615d3add1df3.jpg",
+    type: "Movie",
+    language: "Telugu",
+  },
+  {
+    id: 9,
+    title: "Eega",
+    genre: "Action",
+    platform: "Disney+",
+    rating: 7.7,
+    popularity: 45,
+    latestEpisode: "Movie",
+    image: "https://tse4.mm.bing.net/th/id/OIP.IJZlmV1UJGT7BfGGl3at9wHaKg?rs=1&pid=ImgDetMain&o=7&rm=3",
+    type: "Movie",
+    language: "Telugu",
+  },
+  {
+    id: 10,
+    title: "Asur",
+    genre: "Mystery",
+    platform: "Voot",
+    rating: 8.3,
+    popularity: 30,
+    latestEpisode: "Web Series",
+    image: "https://media.gqindia.com/wp-content/uploads/2020/03/Asur-1.jpg",
+    type: "Web Series",
+    language: "Hindi",
+  },
+  {
+    id: 11,
+    title: "Vikram",
+    genre: "Action",
+    platform: "Theater",
+    rating: 8.4,
+    popularity: 80,
+    latestEpisode: "Movie",
+    image: "https://cdn.wallpapersafari.com/33/22/C5i26Y.jpg",
+    type: "Movie",
+    language: "Tamil",
+  },
+  {
+    id: 12,
+    title: "Demon Slayer: Kimetsu no Yaiba",
+    genre: "Action",
+    platform: "Netflix",
+    rating: 8.7,
+    popularity: 92,
+    latestEpisode: "Anime",
+    image: "https://assets.pikiran-rakyat.com/crop/0x0:0x0/x/photo/2025/03/06/3759097964.jpg",
+    type: "Anime",
+    language: "Japanese",
+  },
+  {
+    id: 13,
+    title: "Solo Leveling",
+    genre: "Action",
+    platform: "Crunchyroll",
+    rating: 8.5,
+    popularity: 90,
+    latestEpisode: "Anime",
+    image: "https://i.pinimg.com/736x/79/36/da/7936dae2f934776f2e8e8f580be98317.jpg",
+    type: "Anime",
+    language: "Japanese",
+  },
+  {
+    id: 14,
+    title: "Stranger Things",
+    genre: "Mystery",
+    platform: "Netflix",
+    rating: 8.9,
+    popularity: 99,
+    latestEpisode: "Web Series",
+    image: "https://tse1.mm.bing.net/th/id/OIP.XIzsvGS3h77o1bquTbfQVwHaK-?pid=ImgDet&w=474&h=702&rs=1&o=7&rm=3",
+    language: "English",
+  },
+  {
+    id: 15,
+    title: "Breaking Bad",
+    genre: "Drama",
+    platform: "Netflix",
+    rating: 9.5,
+    popularity: 98,
+    latestEpisode: "Web Series",
+    image: "https://tse3.mm.bing.net/th/id/OIP.IjVZWTSd1UcavHSBKA1tAQHaKU?rs=1&pid=ImgDetMain&o=7&rm=3",
+    type: "Web Series",
+    language: "English",
+  },
+  {
+    id: 16,
+    title: "Dark",
+    genre: "Mystery",
+    platform: "Netflix",
+    rating: 8.8,
+    popularity: 89,
+    latestEpisode: "Web Series",
+    image: "https://tse1.mm.bing.net/th/id/OIP.y0RHbYHSjiQsy9bjWnCFtAHaK-?rs=1&pid=ImgDetMain&o=7&rm=3",
+    type: "Web Series",
+    language: "German",
+  },
+  {
+    id: 17,
+    title: "Attack on Titan",
+    genre: "Action",
+    platform: "Crunchyroll",
+    rating: 9.0,
+    popularity: 96,
+    latestEpisode: "Anime",
+    image: "https://wallpapers.com/images/hd/attack-on-titans-4k-main-casts-4ipcyoizvyers4kp.jpg",
+    type: "Anime",
+    language: "Japanese",
+  },
+  {
+    id: 18,
+    title: "Jujutsu Kaisen",
+    genre: "Action",
+    platform: "Crunchyroll",
+    rating: 8.6,
+    popularity: 91,
+    latestEpisode: "Anime",
+    image: "https://tse3.mm.bing.net/th/id/OIP.S6BmFE2meb4c-kTWZn7e5AHaLH?rs=1&pid=ImgDetMain&o=7&rm=3",
+    type: "Anime",
+    language: "Japanese",
+  },
+  {
+    id: 19,
+    title: "The Boys",
+    genre: "Action",
+    platform: "Prime Video",
+    rating: 8.7,
+    popularity: 93,
+    latestEpisode: "Web Series",
+    image: "https://image.tmdb.org/t/p/original/9qw7Tg1MBV2zBEL4pxJyGQpxJBF.jpg",
+    type: "Web Series",
+    language: "English",
+  },
+  {
+    id: 20,
+    title: "Wednesday",
+    genre: "Comedy",
+    platform: "Netflix",
+    rating: 8.2,
+    popularity: 85,
+    latestEpisode: "Web Series",
+    image: "https://posterspy.com/wp-content/uploads/2023/01/Wednesday-2.jpg",
+    type: "Web Series",
+    language: "English",
+  },
+  {
+    id: 21,
+    title: "Naruto: Shippuden",
+    genre: "Action",
+    platform: "Crunchyroll",
+    rating: 8.4,
+    popularity: 88,
+    latestEpisode: "Anime",
+    image: "https://wallpapercave.com/wp/wp8840643.png",
+    type: "Anime",
+    language: "Japanese",
+  }
+];
+
+    let reviews = [
+  { username: "Alice", text: "Amazing movie!", rating: 9, timestamp: new Date(Date.now() - 86400000 * 3) },
+  { username: "Bob", text: "Pretty good.", rating: 7, timestamp: new Date(Date.now() - 86400000 * 1) },
+  { username: "Charlie", text: "Best action scenes ever!", rating: 10, timestamp: new Date(Date.now() - 86400000 * 5) },
+  { username: "Diana", text: "Not bad, but could be better.", rating: 6, timestamp: new Date(Date.now() - 86400000 * 2) }
+];
+document.addEventListener("DOMContentLoaded", () => {
+  const urlParams = new URLSearchParams(window.location.search);
+  const movieTitle = decodeURIComponent(urlParams.get("movie") || "").toLowerCase();
+  const movie = movies.find(m => m.title.toLowerCase() === movieTitle);
+  const container = document.getElementById("mainContainer");
+
+  if (!movie) {
+    container.innerHTML = `<h2>🚧 Movie Not Found</h2><p><a href="index.html">Go back</a></p>`;
+    return;
+  }
+
+  // Render details page
+  container.innerHTML = `
+    <section class="og-hero">
+      <img src="${movie.image}" alt="${movie.title}" class="og-poster" />
+      <div class="og-info">
+        <h1>${movie.title}</h1>
+        <p><strong>Genre:</strong> ${movie.genre}</p>
+        <p><strong>Rating:</strong> ${movie.rating.toFixed(1)} ⭐</p>
+        <p><strong>Platform:</strong> ${movie.platform}</p>
+        <p><strong>Language:</strong> ${movie.language}</p>
+
+        <section class="review-write-section">
+          <h2>Write a Review</h2>
+          <p class="signin-note" id="signinNote"></p>
+          <form id="reviewForm">
+            <textarea id="reviewText" placeholder="Share your thoughts..." required></textarea>
+            <label for="reviewRating">Your Rating:</label>
+            <select id="reviewRating" required>
+              <option value="">Select</option>
+              <option value="10">10 - Masterpiece</option>
+              <option value="9">9</option>
+              <option value="8">8</option>
+              <option value="7">7</option>
+              <option value="6">6</option>
+              <option value="5">5 - Average</option>
+              <option value="4">4</option>
+              <option value="3">3</option>
+              <option value="2">2</option>
+              <option value="1">1 - Poor</option>
+            </select>
+            <button type="submit" id="submitReview">Submit Review</button>
+          </form>
+        </section>
+
+        <section class="reviews-section">
+          <h3>Popular Reviews</h3>
+          <div id="popularReviews"></div>
+        </section>
+
+        <section class="reviews-section">
+          <h3>Latest Reviews</h3>
+          <div id="latestReviews"></div>
+        </section>
+      </div>
+    </section>
+  `;
+
+  // ✅ Correct localStorage key
+ // ✅ Correct localStorage key
+const loggedInUser = localStorage.getItem("username");
+const userDisplay = document.getElementById("userDisplay");
+
+if (loggedInUser) {
+  userDisplay.innerHTML = `👤 ${loggedInUser} <a href="#" id="logoutLink" style="color:#ff5757; margin-left:8px;">(Logout)</a>`;
+  document.getElementById("logoutLink").onclick = () => {
+    localStorage.removeItem("username");
+    window.location.href = "index.html";
+  };
+} else {
+  userDisplay.innerHTML = `<a href="login.html" style="color:#ff5757;">Login</a>`;
+}
+
+  const reviewText = document.getElementById("reviewText");
+  const reviewRating = document.getElementById("reviewRating");
+  const submitReview = document.getElementById("submitReview");
+  const signinNote = document.getElementById("signinNote");
+
+  if (!loggedInUser) {
+    reviewText.disabled = true;
+    reviewRating.disabled = true;
+    submitReview.disabled = true;
+    signinNote.textContent = "Please login to submit your review.";
+    signinNote.style.color = "red";
+  } else {
+    signinNote.textContent = `Logged in as ${loggedInUser}`;
+  }
+
+  // ✅ Render reviews
+  function renderReviews() {
+    const latestContainer = document.getElementById("latestReviews");
+    const popularContainer = document.getElementById("popularReviews");
+
+    const latestReviews = [...reviews].sort((a, b) => b.timestamp - a.timestamp);
+    const popularReviews = [...reviews].sort((a, b) => b.rating - a.rating);
+
+    latestContainer.innerHTML = latestReviews.map(r => `
+      <div class="review-card">
+        <p>${r.text}</p>
+        <span><strong>${r.username}</strong> - ${r.rating}⭐ - ${new Date(r.timestamp).toLocaleDateString()}</span>
+      </div>
+    `).join("");
+
+    popularContainer.innerHTML = popularReviews.map(r => `
+      <div class="review-card">
+        <p>${r.text}</p>
+        <span><strong>${r.username}</strong> - ${r.rating}⭐</span>
+      </div>
+    `).join("");
+  }
+
+  // ✅ Handle review submit
+  document.getElementById("reviewForm").addEventListener("submit", e => {
+    e.preventDefault();
+    if (!loggedInUser) {
+      alert("Please login first.");
+      window.location.href = "login.html";
+      return;
+    }
+
+    const text = reviewText.value.trim();
+    const rating = parseInt(reviewRating.value);
+
+    if (!text || isNaN(rating)) return;
+
+    reviews.push({
+      username: loggedInUser,
+      text,
+      rating,
+      timestamp: new Date()
+    });
+
+    reviewText.value = "";
+    reviewRating.value = "";
+    renderReviews();
+  });
+
+  renderReviews();
+});
+
+
+
+  </script>
+</body>
+</html>
